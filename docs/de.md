@@ -1,21 +1,23 @@
 # Click & Grow
 
-Click & Grow-Integration für Gladys Assistant.
+Überwache deine Click & Grow Smart Gardens in Gladys: Wasserstand und Pflanzenlicht.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Click & Grow** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Öffne in Gladys **Integrationen** und den Store für externe Integrationen, suche **Click & Grow** und klicke auf **Installieren**. Warte, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffne den Tab **Konfiguration** und gib E-Mail und Passwort deines Click & Grow Kontos ein. Optional: das Aktualisierungsintervall (mindestens 60 s, standardmäßig 300 s) und die Schwelle für niedrigen Wasserstand (standardmäßig 20 %). Speichern, dann **Verbindung testen**. Die Integration spricht nur mit der Click & Grow Cloud (keine lokale Verbindung).
 
-## Verwendung
+## Nutzung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Jeder Garten des Kontos erscheint als Gerät mit zwei Merkmalen: **Wasserstand** (%) und **Pflanzenlicht** (an/aus, nur lesbar). Füge sie deinen Dashboards und Szenen hinzu.
+
+## Szenen und Dashboards
+
+Auslöser: **Wasserstand niedrig** (der Stand hat die Schwelle erreicht) und **Wasser aufgefüllt** (er liegt wieder darüber), mit Gartenname und Stand als Variablen. Aktion: **Gärten aktualisieren**, mit den Ausgaben _gardens_ und _low_water_. Widget: **Gärten**, mit Wasseranzeige und Licht von bis zu 3 Gärten und einem Aktualisieren-Knopf.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-click-grow/issues).
+Eine Frage oder ein Problem? Frag im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffne ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-click-grow/issues).

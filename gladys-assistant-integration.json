@@ -3,177 +3,274 @@
   "type": "device",
   "name": "Click & Grow",
   "description": {
-    "en": "Jardins d'intérieur connectés",
-    "fr": "Intégration Click & Grow pour Gladys Assistant.",
-    "de": "Click & Grow-Integration für Gladys Assistant.",
-    "es": "Integración de Click & Grow para Gladys Assistant."
+    "en": "Monitor your Click & Grow smart gardens: water level and grow light",
+    "fr": "Suivez vos jardins connectés Click & Grow : niveau d'eau et lampe de culture",
+    "de": "Überwache deine Click & Grow Smart Gardens: Wasserstand und Pflanzenlicht",
+    "es": "Supervisa tus jardines Click & Grow: nivel de agua y luz de cultivo"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-click-grow:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-click-grow/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account you use in the Click & Grow app. Your gardens are read from the Click & Grow cloud.",
+        "fr": "Connectez-vous avec le compte de l'application Click & Grow. Vos jardins sont lus depuis le cloud Click & Grow.",
+        "de": "Melde dich mit dem Konto der Click & Grow App an. Deine Gärten werden aus der Click & Grow Cloud gelesen.",
+        "es": "Inicia sesión con la cuenta de la app Click & Grow. Tus jardines se leen desde la nube de Click & Grow."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. you@example.com",
+        "fr": "ex. vous@exemple.fr",
+        "de": "z. B. du@beispiel.de",
+        "es": "p. ej. tu@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "low_water_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low water threshold (%)",
+        "fr": "Seuil d'eau basse (%)",
+        "de": "Schwelle für niedrigen Wasserstand (%)",
+        "es": "Umbral de agua baja (%)"
+      },
+      "description": {
+        "en": "Water level at or under which the “Water is low” trigger fires.",
+        "fr": "Niveau d'eau à partir duquel se déclenche « Niveau d'eau bas ».",
+        "de": "Wasserstand, ab dem der Auslöser „Wasserstand niedrig“ feuert.",
+        "es": "Nivel de agua a partir del cual se dispara «Nivel de agua bajo»."
+      },
+      "required": false,
+      "default": 20,
+      "min": 0,
+      "max": 100
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "water_low",
+      "label": {
+        "en": "Water is low",
+        "fr": "Niveau d'eau bas",
+        "de": "Wasserstand niedrig",
+        "es": "Nivel de agua bajo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A garden water level fell to the low threshold.",
+        "fr": "Le niveau d'eau d'un jardin a atteint le seuil bas.",
+        "de": "Der Wasserstand eines Gartens hat die Schwelle erreicht.",
+        "es": "El nivel de agua de un jardín alcanzó el umbral bajo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Garden",
+            "fr": "Jardin",
+            "de": "Garten",
+            "es": "Jardín"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "garden",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Garden name",
+            "fr": "Nom du jardin",
+            "de": "Name des Gartens",
+            "es": "Nombre del jardín"
+          }
+        },
+        {
+          "key": "water_level",
+          "type": "number",
+          "label": {
+            "en": "Water level (%)",
+            "fr": "Niveau d'eau (%)",
+            "de": "Wasserstand (%)",
+            "es": "Nivel de agua (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "water_refilled",
+      "label": {
+        "en": "Water refilled",
+        "fr": "Eau remplie",
+        "de": "Wasser aufgefüllt",
+        "es": "Agua rellenada"
+      },
+      "description": {
+        "en": "A garden water level rose back above the low threshold.",
+        "fr": "Le niveau d'eau d'un jardin est repassé au-dessus du seuil bas.",
+        "de": "Der Wasserstand eines Gartens liegt wieder über der Schwelle.",
+        "es": "El nivel de agua de un jardín volvió a superar el umbral bajo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Garden",
+            "fr": "Jardin",
+            "de": "Garten",
+            "es": "Jardín"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "garden",
+          "type": "string",
+          "label": {
+            "en": "Garden name",
+            "fr": "Nom du jardin",
+            "de": "Name des Gartens",
+            "es": "Nombre del jardín"
+          }
+        },
+        {
+          "key": "water_level",
+          "type": "number",
+          "label": {
+            "en": "Water level (%)",
+            "fr": "Niveau d'eau (%)",
+            "de": "Wasserstand (%)",
+            "es": "Nivel de agua (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_gardens",
+      "label": {
+        "en": "Refresh the gardens",
+        "fr": "Actualiser les jardins",
+        "de": "Gärten aktualisieren",
+        "es": "Actualizar los jardines"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Click & Grow cloud now.",
+        "fr": "Lit le cloud Click & Grow maintenant.",
+        "de": "Liest die Click & Grow Cloud sofort.",
+        "es": "Lee la nube de Click & Grow ahora."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "gardens",
+          "type": "number",
+          "label": {
+            "en": "Gardens found",
+            "fr": "Jardins trouvés",
+            "de": "Gefundene Gärten",
+            "es": "Jardines encontrados"
+          }
+        },
+        {
+          "key": "low_water",
+          "type": "number",
+          "label": {
+            "en": "Gardens low on water",
+            "fr": "Jardins à court d'eau",
+            "de": "Gärten mit wenig Wasser",
+            "es": "Jardines con poca agua"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "gardens",
+      "label": {
+        "en": "Gardens",
+        "fr": "Jardins",
+        "de": "Gärten",
+        "es": "Jardines"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Water level and grow light of your gardens, with a refresh button.",
+        "fr": "Niveau d'eau et lampe de vos jardins, avec un bouton d'actualisation.",
+        "de": "Wasserstand und Licht deiner Gärten, mit Aktualisieren-Knopf.",
+        "es": "Nivel de agua y luz de tus jardines, con botón de actualizar."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 30
     }
   ]
 }
