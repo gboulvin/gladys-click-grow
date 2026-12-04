@@ -1,20 +1,22 @@
 # Click & Grow
 
-Jardins d'intérieur connectés
+Monitor your Click & Grow smart gardens from Gladys: water level and grow light.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Click & Grow** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store, search for **Click & Grow** and click **Install**. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the email and password of your Click & Grow account. Optional: the refresh interval (60 s minimum, 300 s by default) and the low water threshold (20 % by default). Save, then use **Test the connection**. The integration only talks to the Click & Grow cloud (no local connection).
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each garden of the account shows up as a device with two features: **Water level** (%) and **Grow light** (on/off, read only). Add them to your dashboards and scenes.
+
+## Scenes and dashboards
+
+Triggers: **Water is low** (the level fell to the threshold) and **Water refilled** (it rose back above), with the garden name and level as variables. Action: **Refresh the gardens**, with the outputs _gardens_ and _low_water_. Widget: **Gardens**, showing the water gauge and light of up to 3 gardens, with a refresh button.
 
 ## Help
 

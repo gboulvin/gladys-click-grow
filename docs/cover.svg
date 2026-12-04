@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4faf0"/>
+      <stop offset="1" stop-color="#d7ecc9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="190" r="120" fill="#ffffff" opacity="0.7"/>
+  <!-- pot -->
+  <path d="M330 250 H470 L452 340 Q450 352 438 352 H362 Q350 352 348 340 Z" fill="#2f2f2f"/>
+  <rect x="322" y="236" width="156" height="22" rx="8" fill="#444"/>
+  <!-- plant -->
+  <path d="M400 236 V150" stroke="#3d8f2f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M400 190 C340 190 322 140 330 120 C380 118 402 150 400 190 Z" fill="#5cb83f"/>
+  <path d="M400 170 C460 170 482 120 474 100 C424 98 398 130 400 170 Z" fill="#7acb5a"/>
+  <!-- water drop -->
+  <path d="M590 250 C560 300 556 330 590 346 C624 330 620 300 590 250 Z" fill="#4aa8e0"/>
+  <text x="400" y="440" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#2d6a1f" text-anchor="middle">Click &amp; Grow</text>
+  <text x="400" y="486" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#4a7a3c" text-anchor="middle">Gladys Assistant</text>
+</svg>

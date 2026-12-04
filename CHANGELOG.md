@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Click & Grow integration, created from the Gladys JavaScript template.
+- First version of the Click & Grow integration: one device per smart garden (water level, grow light), read from the Click & Grow cloud with the account email and password.
+- Scene triggers `water_low` and `water_refilled`, scene action `refresh_gardens`, dashboard widget `gardens`, and a "Test the connection" button.
+- Manifest texts, documentation and messages in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template's demonstration devices, weather provider, scene entries and widget.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
 
 [Unreleased]: https://github.com/gboulvin/gladys-click-grow/commits/main
