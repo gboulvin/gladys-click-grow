@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - First version of the Click & Grow integration: one device per smart garden (water level, grow light), read from the Click & Grow cloud with the account email and password.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - Checked the SDK: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
 
-[Unreleased]: https://github.com/gboulvin/gladys-click-grow/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-click-grow/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-click-grow/releases/tag/v1.1.0
